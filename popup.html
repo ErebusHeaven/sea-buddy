@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; width: 330px; color: #eaf6ff;
+    font: 13px/1.45 "Leelawadee UI", "Noto Sans Thai", Tahoma, system-ui, sans-serif;
+    background: linear-gradient(180deg, #0b5d8c 0%, #073b63 55%, #052640 100%);
+  }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 0; }
+  h1 { font-size: 15px; margin: 0; }
+  .switch { display: flex; align-items: center; gap: 6px; cursor: pointer; font-size: 12px; opacity: .9; }
+  .switch input { accent-color: #5ee0c8; width: 16px; height: 16px; margin: 0; }
+  .stage {
+    position: relative; min-height: 104px; margin: 10px 14px 6px; border-radius: 14px; overflow: hidden;
+    background: radial-gradient(120% 90% at 50% 0%, #4fc3f7 0%, #1e88c9 55%, #0d5f94 100%);
+    box-shadow: inset 0 -12px 20px rgba(0,0,0,.18);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 6px; padding: 10px 8px 20px;
+  }
+  .stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: #f3d9a4; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+  .stage .pv { width: 62px; height: 52px; animation: bob 2.6s ease-in-out infinite; position: relative; z-index: 1; }
+  .stage .pv:nth-child(2n) { animation-duration: 3.1s; animation-delay: -1s; }
+  .stage .pv:nth-child(3n) { animation-duration: 2.3s; animation-delay: -.5s; }
+  .stage svg, .mini svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 3px 4px rgba(0,30,60,.3)); }
+  .hungry svg { filter: saturate(.5) drop-shadow(0 3px 4px rgba(0,30,60,.3)); }
+  @keyframes bob { 0%,100% { transform: translateY(-3px); } 50% { transform: translateY(3px); } }
+  .mood { text-align: center; margin: 0 14px 8px; font-size: 12.5px; opacity: .95; min-height: 18px; }
+  section { padding: 0 14px 12px; }
+  .label { display: flex; justify-content: space-between; font-size: 11.5px; opacity: .75; margin-bottom: 5px; }
+  .list { display: flex; flex-direction: column; gap: 6px; max-height: 260px; overflow-y: auto; }
+  .row { display: grid; grid-template-columns: 46px 1fr 26px; gap: 8px; align-items: center; padding: 6px 6px 6px 4px; border-radius: 11px; background: rgba(255,255,255,.08); }
+  .mini { width: 46px; height: 40px; }
+  .row input {
+    width: 100%; padding: 2px 6px; margin-left: -6px; border-radius: 6px; border: 1px solid transparent;
+    background: transparent; color: #fff; font: inherit; font-weight: 600; outline: none;
+  }
+  .row input:hover { border-color: rgba(255,255,255,.2); }
+  .row input:focus { border-color: #5ee0c8; background: rgba(255,255,255,.08); }
+  .sp { font-size: 11px; opacity: .7; margin: -1px 0 3px; }
+  .bars { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .bar { display: flex; align-items: center; gap: 4px; font-size: 10.5px; }
+  .track { flex: 1; height: 6px; border-radius: 99px; background: rgba(255,255,255,.15); overflow: hidden; }
+  .fill { height: 100%; border-radius: 99px; transition: width .4s; }
+  .rm { border: 0; border-radius: 8px; width: 26px; height: 26px; cursor: pointer; background: rgba(255,255,255,.08); color: #cfe7f5; font: inherit; font-size: 12px; padding: 0; }
+  .rm:hover { background: rgba(255,107,107,.25); }
+  .rm.sure { width: auto; padding: 0 6px; background: #ff6b6b; color: #fff; font-size: 11px; }
+  .rm:disabled { opacity: .25; cursor: default; background: transparent; }
+  .feed {
+    width: 100%; margin-top: 8px; padding: 9px; border: 0; border-radius: 10px; cursor: pointer;
+    font: inherit; font-weight: 600; color: #3a1d00; background: linear-gradient(180deg, #ffd27a, #ffab40);
+  }
+  .feed:hover { filter: brightness(1.06); }
+  .feed:active { transform: translateY(1px); }
+  .hint { font-size: 11px; opacity: .65; margin-top: 5px; text-align: center; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .grid button {
+    border: 1.5px solid transparent; border-radius: 10px; padding: 6px 2px 4px; cursor: pointer;
+    background: rgba(255,255,255,.09); color: #eaf6ff; font: inherit; font-size: 11.5px;
+  }
+  .grid button:hover:not(:disabled) { background: rgba(94,224,200,.18); border-color: #5ee0c8; }
+  .grid button:disabled { opacity: .4; cursor: default; }
+  .grid svg { width: 46px; height: 36px; display: block; margin: 0 auto 2px; overflow: visible; }
+  .opt { display: flex; align-items: center; gap: 8px; cursor: pointer; padding: 6px 8px; border-radius: 10px; background: rgba(255,255,255,.08); font-size: 12px; }
+  .opt input { accent-color: #5ee0c8; width: 16px; height: 16px; margin: 0; flex: none; }
+  .opt .mini { width: 38px; height: 31px; flex: none; }
+  input[type=range] { width: 100%; accent-color: #5ee0c8; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>🌊 Sea Buddy</h1>
+    <label class="switch"><input type="checkbox" id="enabled"> แสดงบนหน้าเว็บ</label>
+  </header>
+
+  <div class="stage" id="stage"></div>
+  <div class="mood" id="mood"></div>
+
+  <section>
+    <div class="label"><span>เพื่อนในตู้ปลา</span><span id="count"></span></div>
+    <div class="list" id="list"></div>
+    <button class="feed" id="feed">โปรยอาหารให้ทุกตัว 🍤</button>
+    <div class="hint">คลิกตัวน้องเพื่อลูบหัว · ลากเพื่อย้าย · ชี้เมาส์แล้วกด 🍤 เพื่อป้อนทีละตัว</div>
+  </section>
+
+  <section>
+    <div class="label"><span>รับเลี้ยงเพิ่ม</span><span id="slots"></span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section>
+    <label class="opt"><input type="checkbox" id="cleaner"><span class="mini" id="cleanerPv"></span><span>ลุงเสฉวนคอยเดินเก็บเศษอาหารที่ตกถึงขอบจอ</span></label>
+  </section>
+
+  <section>
+    <div class="label"><span>ขนาด</span></div>
+    <input type="range" id="size" min="0.6" max="1.6" step="0.1">
+  </section>
+
+  <script src="species.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

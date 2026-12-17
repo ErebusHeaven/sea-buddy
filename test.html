@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>Sea Buddy – หน้าทดลอง</title>
+<style>
+  body { font-family: "Leelawadee UI", Tahoma, sans-serif; margin: 0; display: flex; min-height: 100vh; background: #f4f7fb; }
+  main { flex: 1; padding: 30px; color: #334; }
+  iframe { width: 300px; border: 0; height: 100vh; }
+  p { max-width: 520px; }
+</style>
+<script>
+  // จำลอง chrome.storage ด้วย localStorage + ส่งต่อให้ popup ใน iframe
+  (() => {
+    const mem = JSON.parse(localStorage.getItem('sb') || '{}');
+    const ls = [];
+    const fire = ch => ls.forEach(f => f(ch, 'local'));
+    window.chrome = {
+      runtime: { id: 'test' },
+      storage: {
+        local: {
+          get(d, cb) { cb({ ...d, ...JSON.parse(localStorage.getItem('sb') || '{}') }); },
+          set(p) {
+            const cur = JSON.parse(localStorage.getItem('sb') || '{}'), ch = {};
+            for (const k in p) { ch[k] = { oldValue: cur[k], newValue: p[k] }; cur[k] = p[k]; }
+            localStorage.setItem('sb', JSON.stringify(cur));
+            fire(ch);
+          },
+        },
+        onChanged: { addListener(f) { ls.push(f); } },
+      },
+    };
+  })();
+</script>
+</head>
+<body>
+  <main>
+    <h1>หน้าทดลอง Sea Buddy</h1>
+    <p>หน้านี้ใช้ทดลองโดยไม่ต้องติดตั้ง extension ส่วน popup อยู่ทางขวา ลองคลิกตัวน้องเพื่อลูบหัว ลากเพื่อย้าย หรือชี้เมาส์แล้วกด 🍤</p>
+    <p>ข้อความยาว ๆ เพื่อให้ดูเหมือนหน้าเว็บจริง Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+  </main>
+  <iframe src="popup.html" id="pop"></iframe>
+  <script src="species.js"></script>
+  <script src="pet.js"></script>
+</body>
+</html>
