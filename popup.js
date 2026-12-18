@@ -87,6 +87,7 @@ function render() {
   $('mood').textContent = summary();
   $('enabled').checked = S.enabled;
   $('cleaner').checked = S.cleaner !== false;
+  $('events').checked = S.events !== false;
   $('size').value = S.size;
 }
 
@@ -102,6 +103,14 @@ for (const [id, sp] of Object.entries(SP)) {
   $('grid').appendChild(b);
 }
 $('cleanerPv').innerHTML = window.SEA_CLEANER.svg;
+
+for (const e of window.SEA_EVENTS) {
+  const b = document.createElement('button');
+  b.innerHTML = `<b>${e.icon}</b>${e.label}`;
+  b.onclick = () => save({ eventReq: { type: e.id, at: Date.now() } });
+  $('evgrid').appendChild(b);
+}
+$('events').onchange = e => save({ events: e.target.checked });
 
 $('enabled').onchange = e => save({ enabled: e.target.checked });
 $('cleaner').onchange = e => save({ cleaner: e.target.checked });

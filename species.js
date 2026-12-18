@@ -153,7 +153,7 @@ ${mouths(76, 49, 2.6, 1.8)}
 
   window.SEA_MAX_PETS = 6;
   window.SEA_NAMES = ['บุ๋ง', 'โมจิ', 'ปุยฝ้าย', 'ถั่วแดง', 'บัวลอย', 'ข้าวปั้น', 'มะปราง', 'ลูกชุบ', 'ทองหยิบ', 'น้ำแข็งใส', 'ขนมครก', 'ส้มจี๊ด'];
-  window.SEA_DEFAULTS = { enabled: true, size: 1, feedReq: 0, cleaner: true, pets: null };
+  window.SEA_DEFAULTS = { enabled: true, size: 1, feedReq: 0, cleaner: true, events: true, eventReq: null, pets: null };
 
   // ข้อมูลรุ่นแรกเก็บสัตว์ตัวเดียว (species/name/hunger/happy) แปลงให้เป็นรายการ
   window.SEA_normalizePets = v => {

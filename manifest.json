@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Sea Buddy - เพื่อนสัตว์ทะเลบนหน้าจอ",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "สัตว์ทะเลตัวน้อยว่ายเล่นบนทุกหน้าเว็บ ให้อาหาร ลูบหัว และเลือกตัวโปรดได้",
   "permissions": ["storage"],
   "icons": {
@@ -23,7 +23,7 @@
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
-      "js": ["species.js", "pet.js"],
+      "js": ["species.js", "events.js", "pet.js"],
       "run_at": "document_idle"
     }
   ]
